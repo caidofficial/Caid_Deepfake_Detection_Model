@@ -1,0 +1,29 @@
+﻿version: '3.8'
+
+services:
+  deepfake-backend:
+    build: ./backend
+    container_name: deepfake-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  deepfake-frontend:
+    build: ./frontend
+    container_name: deepfake-frontend
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./frontend:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+      - API_URL=http://deepfake-backend:8000
+    depends_on:
+      - deepfake-backend
+
+networks:
+  default:
+    name: deepfake-detector_default
